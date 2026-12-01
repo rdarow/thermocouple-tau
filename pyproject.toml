@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "thermocouple-tau"
+version = "0.1.0"
+description = "Fit first-order step responses to thermocouple logs: time constant with confidence interval, and the convection coefficient it implies."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Robert Arowojolu" }]
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    # least_squares (bounded Levenberg-Marquardt/TRF) and Student-t quantiles
+    # for the confidence intervals.
+    "scipy>=1.10",
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+plot = ["matplotlib>=3.7"]
+
+[project.scripts]
+thermocouple-tau = "thermocouple_tau.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/thermocouple_tau"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
